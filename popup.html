@@ -1,0 +1,101 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Link Title Filter</title>
+    <style>
+      body {
+        width: 420px;
+        margin: 0;
+        padding: 12px;
+        font-family: Arial, sans-serif;
+        background: #f7f7f8;
+        color: #1f2937;
+      }
+
+      h2 {
+        margin: 0 0 10px;
+        font-size: 16px;
+      }
+
+      .label {
+        display: block;
+        margin: 10px 0 6px;
+        font-size: 12px;
+        font-weight: 600;
+      }
+
+      textarea {
+        width: 100%;
+        min-height: 120px;
+        box-sizing: border-box;
+        border: 1px solid #d1d5db;
+        border-radius: 8px;
+        padding: 8px;
+        font-size: 13px;
+        resize: vertical;
+      }
+
+      #successOutput {
+        min-height: 100px;
+        background: #eefbf2;
+      }
+
+      #failOutput {
+        min-height: 100px;
+        background: #fff1f2;
+      }
+
+      .actions {
+        display: flex;
+        align-items: center;
+        gap: 8px;
+        margin-top: 10px;
+      }
+
+      button {
+        border: none;
+        border-radius: 8px;
+        background: #2563eb;
+        color: #fff;
+        padding: 8px 12px;
+        cursor: pointer;
+        font-size: 13px;
+        font-weight: 600;
+      }
+
+      button:disabled {
+        background: #9ca3af;
+        cursor: not-allowed;
+      }
+
+      #status {
+        font-size: 12px;
+        color: #4b5563;
+      }
+    </style>
+  </head>
+  <body>
+    <h2>Link Title Filter</h2>
+
+    <label class="label" for="inputLinks">Input links (1 link/line)</label>
+    <textarea
+      id="inputLinks"
+      placeholder="https://example.com&#10;https://another-site.com"
+    ></textarea>
+
+    <div class="actions">
+      <button id="submitBtn">Submit</button>
+      <span id="status"></span>
+    </div>
+
+    <label class="label" for="successOutput">Success IDs</label>
+    <textarea id="successOutput" readonly></textarea>
+
+    <label class="label" for="failOutput">Fail IDs</label>
+    <textarea id="failOutput" readonly></textarea>
+
+    <script src="popup.js"></script>
+  </body>
+</html>
